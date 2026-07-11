@@ -1,0 +1,53 @@
+<div class="d-flex justify-content-center align-items-center vh-100 bg-secondary bg-opacity-10">
+  <div class="card glass-card shadow-lg border-0 rounded-4 p-4">
+    <div class="card-body">
+      <h2 class="text-center fw-bold mb-4 text-dark">Welcome Back</h2>
+      
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="username" class="form-label text-muted small fw-semibold">Username <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text bg-white text-muted border-end-0 py-2 px-3">
+              <i class="bi bi-person fs-5"></i>
+            </span>
+            <input type="text" class="form-control border-start-0 ps-0 py-2" 
+                   id="username" formControlName="username" placeholder="Enter your username" autocomplete="username">
+          </div>
+          <div *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.hasError('required')" class="text-danger small mt-1 fw-semibold">
+            <i class="bi bi-exclamation-circle me-1"></i> Username is required.
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label text-muted small fw-semibold">Password <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text bg-white text-muted border-end-0 py-2 px-3">
+              <i class="bi bi-lock fs-5"></i>
+            </span>
+            <input type="password" class="form-control border-start-0 ps-0 py-2" 
+                   id="password" formControlName="password" placeholder="Enter your password" autocomplete="current-password">
+          </div>
+          <div *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.hasError('required')" class="text-danger small mt-1 fw-semibold">
+            <i class="bi bi-exclamation-circle me-1"></i> Password is required.
+          </div>
+        </div>
+        
+        <div *ngIf="errorMessage" class="alert alert-danger py-2 px-3 small">
+          {{ errorMessage }}
+        </div>
+
+        <div class="d-grid gap-2 mt-4">
+          <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-semibold shadow-sm" [disabled]="loginForm.invalid || isLoading">
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Login
+          </button>
+        </div>
+      </form>
+
+      <div class="mt-4 text-center">
+        <a routerLink="/auth/forgot-password" class="text-decoration-none text-muted small d-inline-block mb-2">Forgot password?</a>
+        <p class="text-muted small mb-0">Don't have an account? <a routerLink="/auth/register" class="text-primary text-decoration-none fw-semibold">Create an account</a></p>
+      </div>
+    </div>
+  </div>
+</div>
